@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="vidBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="50%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#0a0e16"/>
+    </linearGradient>
+    <radialGradient id="playGlow" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#090d14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="vidClip">
+      <rect width="960" height="440" rx="16"/>
+    </clipPath>
+    <style type="text/css"><![CDATA[
+      .vs1 { animation: vSnow 10s linear infinite; }
+      .vs2 { animation: vSnow 15s linear infinite; }
+      @keyframes vSnow { 0% { transform: translate(0, -15px); } 100% { transform: translate(16px, 455px); } }
+      .playPulse { animation: pBeat 2.2s ease-in-out infinite; transform-origin: 480px 200px; }
+      @keyframes pBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    ]]></style>
+  </defs>
+  <g clip-path="url(#vidClip)">
+    <rect width="960" height="440" fill="url(#vidBg)"/>
+    <rect width="960" height="440" fill="url(#playGlow)"/>
+
+    <!-- Subtle grid lines -->
+    <g stroke="#1e293b" stroke-opacity="0.32" stroke-width="1">
+      <line x1="0" y1="110" x2="960" y2="110"/>
+      <line x1="0" y1="220" x2="960" y2="220"/>
+      <line x1="0" y1="330" x2="960" y2="330"/>
+      <line x1="240" y1="0" x2="240" y2="440"/>
+      <line x1="480" y1="0" x2="480" y2="440"/>
+      <line x1="720" y1="0" x2="720" y2="440"/>
+    </g>
+
+    <!-- Gentle falling snow -->
+    <g fill="#e2e8f0" opacity="0.55">
+      <circle class="vs1" cx="85" cy="0" r="1.8" style="animation-delay:-1s"/>
+      <circle class="vs1" cx="220" cy="0" r="2.0" style="animation-delay:-4s"/>
+      <circle class="vs1" cx="390" cy="0" r="1.6" style="animation-delay:-7s"/>
+      <circle class="vs1" cx="560" cy="0" r="2.1" style="animation-delay:-2s"/>
+      <circle class="vs1" cx="730" cy="0" r="1.7" style="animation-delay:-6s"/>
+      <circle class="vs1" cx="875" cy="0" r="1.9" style="animation-delay:-3s"/>
+    </g>
+    <g fill="#94a3b8" opacity="0.35">
+      <circle class="vs2" cx="150" cy="0" r="1.3" style="animation-delay:-5s"/>
+      <circle class="vs2" cx="315" cy="0" r="1.4" style="animation-delay:-11s"/>
+      <circle class="vs2" cx="485" cy="0" r="1.2" style="animation-delay:-3s"/>
+      <circle class="vs2" cx="655" cy="0" r="1.5" style="animation-delay:-9s"/>
+      <circle class="vs2" cx="810" cy="0" r="1.3" style="animation-delay:-13s"/>
+    </g>
+
+    <!-- Top Player Meta Bar -->
+    <rect x="24" y="22" width="236" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+    <circle cx="40" cy="36" r="4" fill="#ef4444"/>
+    <text x="52" y="40" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">YOUTUBE DEMO · &lt; 3 MIN</text>
+
+    <rect x="700" y="22" width="236" height="28" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-opacity="0.55"/>
+    <text x="818" y="40" text-anchor="middle" fill="#5eead4" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">WINTER HACKS 2026 · Q7TNVX</text>
+
+    <!-- Center Red YouTube Play Button -->
+    <g class="playPulse">
+      <rect x="424" y="160" width="112" height="78" rx="18" fill="#dc2626"/>
+      <polygon points="468,180 468,218 504,199" fill="#ffffff"/>
+    </g>
+
+    <!-- Title & Walkthrough Summary -->
+    <text x="480" y="280" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="0.5">FrostCourier — Full End-to-End Walkthrough</text>
+    <text x="480" y="310" text-anchor="middle" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="13">Donor Map Listing · Admin Proof Approval · Atomic Volunteer Claim · Live WS Tracking · AWS Amplify + DynamoDB</text>
+
+    <!-- YouTube-style bottom scrub bar chrome -->
+    <rect x="0" y="384" width="960" height="56" fill="#070a0f" opacity="0.92"/>
+    <rect x="28" y="396" width="904" height="4" rx="2" fill="#1e293b"/>
+    <rect x="28" y="396" width="275" height="4" rx="2" fill="#ef4444"/>
+    <circle cx="303" cy="398" r="6" fill="#ef4444"/>
+    <text x="28" y="424" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="12">▶  CLICK TO WATCH ON YOUTUBE  ·  0:00 / 2:50</text>
+    <text x="932" y="424" text-anchor="end" fill="#64748b" font-family="Consolas, Menlo, monospace" font-size="11.5">1080p HD  ·  TEAM COLD CREW</text>
+
+    <rect x="0.75" y="0.75" width="958.5" height="438.5" rx="16" fill="none" stroke="#283244" stroke-width="1.4"/>
+  </g>
+</svg>

@@ -1,0 +1,414 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <!-- Deep film-graded winter night sky -->
+    <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070a10"/>
+      <stop offset="52%" stop-color="#0e1624"/>
+      <stop offset="86%" stop-color="#162133"/>
+      <stop offset="100%" stop-color="#0d1118"/>
+    </linearGradient>
+
+    <!-- Moonlit cold horizon glow -->
+    <radialGradient id="moonHalo" cx="76%" cy="20%" r="36%">
+      <stop offset="0%" stop-color="#cbeeff" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle frost top aura behind FrostCourier wordmark -->
+    <radialGradient id="titleAura" cx="50%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Conical amber streetlamp glow -->
+    <linearGradient id="lampCone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.30"/>
+      <stop offset="46%" stop-color="#f59e0b" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Warm amber building glow -->
+    <radialGradient id="buildingWarm" cx="50%" cy="62%" r="54%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#ea580c" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Scooty volumetric headlamp beam -->
+    <linearGradient id="scootyBeam" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72"/>
+      <stop offset="36%" stop-color="#fde68a" stop-opacity="0.24"/>
+      <stop offset="75%" stop-color="#fde047" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Teal scooty body gradient -->
+    <linearGradient id="scootyBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+
+    <!-- Shimmering frost gradient for ONLY "FrostCourier" title -->
+    <linearGradient id="titleFrost" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a8bacd"/>
+      <stop offset="38%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#bae6fd"/>
+      <stop offset="62%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a8be"/>
+      <animate attributeName="x1" values="-90%;120%" dur="5.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="10%;220%" dur="5.8s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Wet winter asphalt road -->
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#19202b"/>
+      <stop offset="52%" stop-color="#131821"/>
+      <stop offset="100%" stop-color="#0c1016"/>
+    </linearGradient>
+
+    <clipPath id="frameClip">
+      <rect width="1200" height="420" rx="16"/>
+    </clipPath>
+
+    <style type="text/css"><![CDATA[
+      .snow-far  { animation: snowFar 18s linear infinite; }
+      .snow-mid  { animation: snowMid 12s linear infinite; }
+      .snow-near { animation: snowNear 7.5s linear infinite; }
+      @keyframes snowFar  { 0% { transform: translate(0px, -20px); } 100% { transform: translate(18px, 440px); } }
+      @keyframes snowMid  { 0% { transform: translate(0px, -20px); } 50% { transform: translate(-14px, 210px); } 100% { transform: translate(14px, 440px); } }
+      @keyframes snowNear { 0% { transform: translate(0px, -25px); } 50% { transform: translate(22px, 210px); } 100% { transform: translate(-12px, 450px); } }
+
+      /* Smooth scooty departure from Donor Center -> Winter Shelter */
+      .scooty-drive {
+        animation: driveRoute 10.5s cubic-bezier(0.35, 0.04, 0.65, 0.96) infinite;
+      }
+      @keyframes driveRoute {
+        0%   { transform: translateX(225px); opacity: 0; }
+        6%   { transform: translateX(245px); opacity: 1; }
+        84%  { transform: translateX(872px); opacity: 1; }
+        93%  { transform: translateX(892px); opacity: 1; }
+        97%  { transform: translateX(896px); opacity: 0; }
+        100% { transform: translateX(225px); opacity: 0; }
+      }
+
+      /* Cute gentle suspension bounce */
+      .scooty-bob { animation: bobRide 0.46s ease-in-out infinite; }
+      @keyframes bobRide {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(-1.9px); }
+      }
+
+      /* Spinning compact scooty wheels */
+      .wheel-spin { animation: spinW 0.42s linear infinite; }
+      @keyframes spinW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+      /* Fluttering warm winter scarf */
+      .scarf-wave { animation: waveScarf 0.55s ease-in-out infinite alternate; transform-origin: 35px 5px; }
+      @keyframes waveScarf {
+        0%   { transform: rotate(-6deg); }
+        100% { transform: rotate(8deg); }
+      }
+
+      /* Cold exhaust puffs */
+      .puff1 { animation: exhPuff 0.95s ease-out infinite; }
+      .puff2 { animation: exhPuff 0.95s ease-out infinite 0.48s; }
+      @keyframes exhPuff {
+        0%   { transform: translate(0px, 0px) scale(0.45); opacity: 0.52; }
+        100% { transform: translate(-26px, -8px) scale(1.75); opacity: 0; }
+      }
+
+      /* Shelter chimney curling smoke */
+      .smoke1 { animation: smokeRise 5.2s ease-out infinite; }
+      .smoke2 { animation: smokeRise 5.2s ease-out infinite 1.7s; }
+      .smoke3 { animation: smokeRise 5.2s ease-out infinite 3.4s; }
+      @keyframes smokeRise {
+        0%   { transform: translate(0px, 0px) scale(0.6); opacity: 0.28; }
+        50%  { transform: translate(12px, -32px) scale(1.35); opacity: 0.14; }
+        100% { transform: translate(26px, -64px) scale(2.1); opacity: 0; }
+      }
+
+      /* Animated dashed GPS route line */
+      .route-flow { stroke-dasharray: 8 11; animation: dashMove 1.4s linear infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -38; } }
+
+      /* Verified shelter beacon pulse */
+      .beacon { animation: beaconPulse 2.4s ease-out infinite; transform-origin: 1146px 214px; }
+      @keyframes beaconPulse {
+        0%   { transform: scale(0.8); opacity: 0.85; }
+        100% { transform: scale(2.5); opacity: 0; }
+      }
+
+      /* Handover toast badge fades in cleanly when scooty arrives at shelter */
+      .arrival-toast { animation: arrivePop 10.5s ease-in-out infinite; }
+      @keyframes arrivePop {
+        0%, 81%  { opacity: 0; transform: translateY(6px); }
+        85%, 94% { opacity: 1; transform: translateY(0px); }
+        98%, 100%{ opacity: 0; transform: translateY(-4px); }
+      }
+
+      .live-dot { animation: dotBlink 2s ease-in-out infinite; }
+      @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    ]]></style>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Sky, Frost Aura & Moon -->
+    <rect width="1200" height="420" fill="url(#nightSky)"/>
+    <rect width="1200" height="420" fill="url(#titleAura)"/>
+    <rect width="1200" height="420" fill="url(#moonHalo)"/>
+    <circle cx="912" cy="76" r="15" fill="#e6f4ff" opacity="0.86"/>
+
+    <!-- Distant winter skyline ridge & subtle city blocks -->
+    <path d="M0 308 L70 286 L135 296 L210 274 L285 292 L365 276 L445 294 L530 270 L618 288 L710 274 L795 292 L880 268 L960 286 L1045 275 L1128 289 L1200 276 L1200 340 L0 340 Z" fill="#0e1420"/>
+    <g fill="#121a28">
+      <rect x="285" y="272" width="28" height="52"/>
+      <rect x="368" y="264" width="32" height="60"/>
+      <rect x="492" y="258" width="34" height="66"/>
+      <rect x="612" y="268" width="28" height="56"/>
+      <rect x="765" y="260" width="34" height="64"/>
+      <rect x="862" y="270" width="30" height="54"/>
+    </g>
+    <!-- Tiny distant warm windows -->
+    <g fill="#fbbf24" opacity="0.28">
+      <rect x="292" y="282" width="4" height="5"/><rect x="302" y="294" width="4" height="5"/>
+      <rect x="376" y="274" width="4" height="5"/><rect x="388" y="286" width="4" height="5"/>
+      <rect x="500" y="270" width="4" height="5"/><rect x="514" y="282" width="4" height="5"/>
+      <rect x="620" y="278" width="4" height="5"/><rect x="774" y="272" width="4" height="5"/>
+      <rect x="786" y="286" width="4" height="5"/><rect x="870" y="280" width="4" height="5"/>
+    </g>
+
+    <!-- Pine silhouettes -->
+    <g fill="#151e2d">
+      <polygon points="315,318 327,268 339,318"/>
+      <polygon points="338,318 347,280 356,318"/>
+      <polygon points="562,318 575,262 588,318"/>
+      <polygon points="588,318 597,280 606,318"/>
+      <polygon points="828,318 841,265 854,318"/>
+      <polygon points="855,318 865,279 875,318"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- TOP TITLE: ONLY "FrostCourier" (clean shimmer + frost line) -->
+    <!-- =========================================================== -->
+    <g>
+      <line x1="420" y1="98" x2="780" y2="98" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1"/>
+      <circle cx="600" cy="98" r="2.4" fill="#7dd3fc" opacity="0.9"/>
+      <text x="600" y="76" text-anchor="middle" fill="url(#titleFrost)" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="3">FrostCourier</text>
+    </g>
+
+    <!-- Conical Amber Streetlamps -->
+    <g>
+      <polygon points="440,217 451,217 508,332 383,332" fill="url(#lampCone)"/>
+      <rect x="428" y="218" width="3.5" height="106" fill="#334155"/>
+      <path d="M429 220 Q430 212 445 214" fill="none" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/>
+      <ellipse cx="445" cy="216" rx="6" ry="2.6" fill="#fef3c7"/>
+
+      <polygon points="710,217 721,217 778,332 653,332" fill="url(#lampCone)"/>
+      <rect x="728" y="218" width="3.5" height="106" fill="#334155"/>
+      <path d="M729 220 Q730 212 715 214" fill="none" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/>
+      <ellipse cx="715" cy="216" rx="6" ry="2.6" fill="#fef3c7"/>
+    </g>
+
+    <!-- LEFT: DONOR CENTER -->
+    <g>
+      <ellipse cx="135" cy="292" rx="112" ry="62" fill="url(#buildingWarm)" opacity="0.58"/>
+      <rect x="46" y="216" width="166" height="108" rx="4" fill="#1a222f" stroke="#334155" stroke-width="1.2"/>
+      <polygon points="36,218 129,182 222,218" fill="#242f40" stroke="#475569" stroke-width="1.2"/>
+      <path d="M38 217 L129 183 L220 217 L212 220 L129 190 L46 220 Z" fill="#dbeafe" opacity="0.60"/>
+      <rect x="62" y="226" width="134" height="20" rx="3" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.6"/>
+      <text x="129" y="240" text-anchor="middle" fill="#bae6fd" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">DONOR CENTER</text>
+      <rect x="62" y="256" width="36" height="28" rx="2" fill="#f59e0b" opacity="0.84"/>
+      <line x1="80" y1="256" x2="80" y2="284" stroke="#1a222f" stroke-width="2"/>
+      <line x1="62" y1="270" x2="98" y2="270" stroke="#1a222f" stroke-width="2"/>
+      <rect x="160" y="256" width="36" height="28" rx="2" fill="#f59e0b" opacity="0.74"/>
+      <line x1="178" y1="256" x2="178" y2="284" stroke="#1a222f" stroke-width="2"/>
+      <rect x="110" y="266" width="38" height="58" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <rect x="114" y="272" width="30" height="20" rx="1" fill="#fbbf24" opacity="0.48"/>
+      <!-- Stacked blanket crate outside Donor Center -->
+      <rect x="218" y="302" width="24" height="8" rx="2" fill="#0f766e"/>
+      <rect x="219" y="294" width="22" height="8" rx="2" fill="#0284c7" opacity="0.9"/>
+      <rect x="220" y="286" width="20" height="8" rx="2" fill="#d97706" opacity="0.95"/>
+      <rect x="216" y="310" width="28" height="14" rx="1.5" fill="#475569"/>
+    </g>
+
+    <!-- RIGHT: VERIFIED WINTER SHELTER + CHIMNEY SMOKE -->
+    <g>
+      <ellipse cx="1062" cy="292" rx="124" ry="70" fill="url(#buildingWarm)"/>
+      <!-- Chimney & rising cozy smoke -->
+      <circle class="smoke1" cx="1123" cy="166" r="6" fill="#cbd5e1"/>
+      <circle class="smoke2" cx="1124" cy="166" r="5.5" fill="#94a3b8"/>
+      <circle class="smoke3" cx="1122" cy="166" r="6.5" fill="#cbd5e1"/>
+      <rect x="1116" y="168" width="14" height="26" fill="#334155"/>
+
+      <rect x="978" y="206" width="178" height="118" rx="4" fill="#1d2432" stroke="#3b4658" stroke-width="1.2"/>
+      <polygon points="966,208 1067,168 1168,208" fill="#273142" stroke="#475569" stroke-width="1.2"/>
+      <path d="M968 207 L1067 169 L1166 207 L1157 211 L1067 177 L977 211 Z" fill="#e2e8f0" opacity="0.65"/>
+      <rect x="996" y="218" width="142" height="20" rx="3" fill="#0b1220" stroke="#f59e0b" stroke-opacity="0.72"/>
+      <text x="1067" y="232" text-anchor="middle" fill="#fde68a" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">WINTER SHELTER</text>
+      <rect x="996" y="248" width="32" height="26" rx="2" fill="#fbbf24" opacity="0.90"/>
+      <line x1="1012" y1="248" x2="1012" y2="274" stroke="#1d2432" stroke-width="2"/>
+      <rect x="1051" y="248" width="32" height="26" rx="2" fill="#fbbf24" opacity="0.84"/>
+      <line x1="1067" y1="248" x2="1067" y2="274" stroke="#1d2432" stroke-width="2"/>
+      <rect x="1106" y="248" width="32" height="26" rx="2" fill="#fbbf24" opacity="0.78"/>
+      <line x1="1122" y1="248" x2="1122" y2="274" stroke="#1d2432" stroke-width="2"/>
+      <rect x="1049" y="284" width="36" height="40" rx="2" fill="#f59e0b" opacity="0.88"/>
+      <polygon points="1049,324 1085,324 1106,342 1028,342" fill="#fbbf24" opacity="0.24"/>
+      <!-- Verified NGO beacon -->
+      <circle class="beacon" cx="1146" cy="214" r="5" fill="#4ade80"/>
+      <circle cx="1146" cy="214" r="3.5" fill="#4ade80"/>
+
+      <!-- Arrival handover confirmation pill -->
+      <g class="arrival-toast" opacity="0">
+        <rect x="974" y="132" width="186" height="24" rx="6" fill="#0b241a" stroke="#4ade80" stroke-opacity="0.75"/>
+        <text x="1067" y="148" text-anchor="middle" fill="#86efac" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10" font-weight="700">✓ 12 BLANKETS HANDED OVER</text>
+      </g>
+    </g>
+
+    <!-- Snow Shoulder & Wet Winter Asphalt Boulevard -->
+    <rect x="0" y="318" width="1200" height="12" fill="#cbd5e1" opacity="0.16"/>
+    <rect x="0" y="324" width="1200" height="66" fill="url(#roadGrad)"/>
+    <line x1="0" y1="324" x2="1200" y2="324" stroke="#475569" stroke-opacity="0.45" stroke-width="1.2"/>
+    <line x1="228" y1="357" x2="965" y2="357" stroke="#38bdf8" stroke-opacity="0.42" stroke-width="2" class="route-flow"/>
+
+    <!-- Bottom Live Telemetry Strip -->
+    <rect x="0" y="388" width="1200" height="32" fill="#090c12"/>
+    <line x1="0" y1="388" x2="1200" y2="388" stroke="#222a38" stroke-width="1"/>
+    <circle class="live-dot" cx="30" cy="404" r="3.6" fill="#14b8a6"/>
+    <text x="44" y="408" fill="#94a3b8" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11">LIVE DISPATCH  ·  DONOR CENTER ──▶ VOLUNTEER SCOOTY COURIER ──▶ VERIFIED SHELTER</text>
+    <text x="1168" y="408" text-anchor="end" fill="#64748b" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11">TEAM COLD CREW · Q7TNVX · WINTER HACKS 2026</text>
+
+    <!-- =========================================================== -->
+    <!-- CUTE ANIMATED VOLUNTEER RIDING TEAL SCOOTY WITH BLANKETS    -->
+    <!-- =========================================================== -->
+    <g class="scooty-drive">
+      <g transform="translate(0, 298)">
+        <!-- Cold-air exhaust puffs -->
+        <circle class="puff1" cx="-4" cy="44" r="3.8" fill="#cbd5e1"/>
+        <circle class="puff2" cx="-9" cy="42" r="3.0" fill="#94a3b8"/>
+
+        <!-- Ground shadow -->
+        <ellipse cx="42" cy="57" rx="46" ry="5.5" fill="#000000" opacity="0.60"/>
+
+        <!-- Volumetric Scooty Headlight Beam -->
+        <polygon points="75,14 252,-6 252,58 75,26" fill="url(#scootyBeam)"/>
+
+        <!-- Rear Compact Scooty Wheel -->
+        <g transform="translate(17, 45)">
+          <circle r="11.2" fill="#0c1017" stroke="#475569" stroke-width="3"/>
+          <circle r="7.6" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+          <g class="wheel-spin">
+            <line x1="-7" y1="0" x2="7" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="0" y1="-7" x2="0" y2="7" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#94a3b8" stroke-width="0.9"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#94a3b8" stroke-width="0.9"/>
+          </g>
+          <circle r="2.4" fill="#e2e8f0"/>
+        </g>
+
+        <!-- Front Compact Scooty Wheel -->
+        <g transform="translate(70, 45)">
+          <circle r="11.2" fill="#0c1017" stroke="#475569" stroke-width="3"/>
+          <circle r="7.6" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+          <g class="wheel-spin">
+            <line x1="-7" y1="0" x2="7" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="0" y1="-7" x2="0" y2="7" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#94a3b8" stroke-width="0.9"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#94a3b8" stroke-width="0.9"/>
+          </g>
+          <circle r="2.4" fill="#e2e8f0"/>
+        </g>
+
+        <!-- Sprung Cute Scooty Body + Blankets + Rider -->
+        <g class="scooty-bob">
+          <!-- Exhaust & chrome carrier rack -->
+          <line x1="-2" y1="43" x2="18" y2="43" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M-5 25 L18 25 L14 33" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Neatly folded winter wool blankets strapped on rear carrier -->
+          <rect x="-5" y="17" width="23" height="7" rx="2.5" fill="#0f766e" stroke="#5eead4" stroke-width="0.7"/>
+          <rect x="-4" y="10" width="21" height="7" rx="2.5" fill="#d97706" stroke="#fde68a" stroke-width="0.7"/>
+          <rect x="-3" y="3.5" width="19" height="6.5" rx="2.5" fill="#0284c7" stroke="#bae6fd" stroke-width="0.7"/>
+          <line x1="6.5" y1="3.5" x2="6.5" y2="25.5" stroke="#f8fafc" stroke-width="1.4"/>
+
+          <!-- Classic Curved Vespa/Scooty Shell (Matte FrostCourier Teal) -->
+          <path d="M4 34 Q6 23 24 24 L42 26 Q44 38 56 39 L62 16 Q68 16 70 26 L62 43 L36 44 Q22 34 6 41 Z" fill="url(#scootyBody)" stroke="#99f6e4" stroke-opacity="0.4" stroke-width="0.9"/>
+          <!-- Floorboard trim -->
+          <line x1="35" y1="42" x2="56" y2="42" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Front curved mudguard -->
+          <path d="M58 37 Q70 28 82 38 L70 41 Z" fill="#14b8a6"/>
+          <!-- Plush charcoal scooty seat -->
+          <rect x="17" y="21" width="27" height="6.8" rx="3.2" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+          <!-- Glowing crimson tail light -->
+          <rect x="2" y="27" width="4" height="5.8" rx="1.4" fill="#ef4444"/>
+          <!-- Handlebar, mirror & retro round headlamp -->
+          <line x1="64" y1="17" x2="61" y2="8" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="62" y1="10" x2="58" y2="3" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="57" cy="2.5" rx="3.2" ry="1.8" fill="#cbd5e1"/>
+          <circle cx="71" cy="16" r="5.2" fill="#e2e8f0"/>
+          <ellipse cx="75.2" cy="16" rx="2" ry="3.8" fill="#fef9c3"/>
+
+          <!-- Cute Volunteer Rider -->
+          <!-- Leg & winter boot on floorboard -->
+          <path d="M31 25 L46 31 L48 41" fill="none" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="45" y="39" width="9.5" height="4.2" rx="1.8" fill="#0f172a"/>
+          <!-- Cozy winter puffer jacket -->
+          <path d="M25 24 Q27 5 37 4 L46 8 L42 25 Z" fill="#273549" stroke="#64748b" stroke-width="0.8"/>
+          <!-- Reflective courier stripe -->
+          <line x1="28" y1="15" x2="43" y2="17" stroke="#67c7f5" stroke-width="2.2"/>
+          <!-- Fluttering knitted amber scarf -->
+          <g class="scarf-wave">
+            <path d="M35 5 Q24 6 13 3" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M35 5 Q24 6 15 3.5" fill="none" stroke="#fde68a" stroke-width="1.0" stroke-linecap="round"/>
+          </g>
+          <!-- Arm & glove on handlebar -->
+          <path d="M41 9 L52 14 L60 11" fill="none" stroke="#3b4c66" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="61" cy="11" r="2.5" fill="#0f172a"/>
+          <!-- Cute round open-face helmet + visor -->
+          <circle cx="41" cy="-3" r="8.2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/>
+          <path d="M43 -8 A7.2 7.2 0 0 1 48 1 L42 -2 Z" fill="#0f172a"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Multi-depth Continuous Snowfall -->
+    <g fill="#94a3b8" opacity="0.32">
+      <circle class="snow-far" cx="55" cy="0" r="1.2" style="animation-delay:-2s"/>
+      <circle class="snow-far" cx="140" cy="0" r="1.3" style="animation-delay:-9s"/>
+      <circle class="snow-far" cx="235" cy="0" r="1.1" style="animation-delay:-5s"/>
+      <circle class="snow-far" cx="340" cy="0" r="1.4" style="animation-delay:-13s"/>
+      <circle class="snow-far" cx="450" cy="0" r="1.2" style="animation-delay:-4s"/>
+      <circle class="snow-far" cx="560" cy="0" r="1.3" style="animation-delay:-11s"/>
+      <circle class="snow-far" cx="670" cy="0" r="1.1" style="animation-delay:-7s"/>
+      <circle class="snow-far" cx="780" cy="0" r="1.4" style="animation-delay:-15s"/>
+      <circle class="snow-far" cx="890" cy="0" r="1.2" style="animation-delay:-3s"/>
+      <circle class="snow-far" cx="1005" cy="0" r="1.3" style="animation-delay:-10s"/>
+      <circle class="snow-far" cx="1125" cy="0" r="1.2" style="animation-delay:-6s"/>
+    </g>
+    <g fill="#cbd5e1" opacity="0.52">
+      <circle class="snow-mid" cx="95" cy="0" r="1.8" style="animation-delay:-1s"/>
+      <circle class="snow-mid" cx="195" cy="0" r="2.0" style="animation-delay:-6s"/>
+      <circle class="snow-mid" cx="305" cy="0" r="1.6" style="animation-delay:-9s"/>
+      <circle class="snow-mid" cx="415" cy="0" r="2.1" style="animation-delay:-3s"/>
+      <circle class="snow-mid" cx="525" cy="0" r="1.7" style="animation-delay:-11s"/>
+      <circle class="snow-mid" cx="635" cy="0" r="2.0" style="animation-delay:-4s"/>
+      <circle class="snow-mid" cx="745" cy="0" r="1.6" style="animation-delay:-8s"/>
+      <circle class="snow-mid" cx="855" cy="0" r="2.1" style="animation-delay:-2s"/>
+      <circle class="snow-mid" cx="965" cy="0" r="1.8" style="animation-delay:-7s"/>
+      <circle class="snow-mid" cx="1080" cy="0" r="1.9" style="animation-delay:-5s"/>
+      <circle class="snow-mid" cx="1170" cy="0" r="1.7" style="animation-delay:-10s"/>
+    </g>
+    <g fill="#ffffff" opacity="0.80">
+      <circle class="snow-near" cx="75" cy="0" r="2.3" style="animation-delay:-1.5s"/>
+      <circle class="snow-near" cx="265" cy="0" r="2.5" style="animation-delay:-4.2s"/>
+      <circle class="snow-near" cx="475" cy="0" r="2.2" style="animation-delay:-6.1s"/>
+      <circle class="snow-near" cx="690" cy="0" r="2.4" style="animation-delay:-2.8s"/>
+      <circle class="snow-near" cx="910" cy="0" r="2.5" style="animation-delay:-5.3s"/>
+      <circle class="snow-near" cx="1110" cy="0" r="2.3" style="animation-delay:-0.9s"/>
+    </g>
+
+    <!-- Crisp frame border -->
+    <rect x="0.5" y="0.5" width="1199" height="419" rx="16" fill="none" stroke="#283244" stroke-width="1.2"/>
+  </g>
+</svg>
