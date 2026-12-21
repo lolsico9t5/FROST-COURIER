@@ -1,0 +1,26 @@
+{
+  "name": "frostcourier-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Volunteer, Donor & Shelter Donation Management Platform",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
+    "@aws-sdk/lib-dynamodb": "^3.1194.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
