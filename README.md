@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lolsico9t5.github.io/frostcourier-demo-vdo/">
+  <a href="https://lolsico9t5.github.io/FROST-COURIER/">
     <img src="docs/assets/snow-link-banner.svg" alt="Open Interactive Full-Page Snowfall World README" width="88%" />
   </a>
 </p>
@@ -41,7 +41,7 @@
 
 ## Demo Video (< 3 min)
 
-> **Live App:** [https://frostcourier.amplify.app/](https://frostcourier.amplify.app/) &nbsp;|&nbsp; **Interactive Snowfall Page:** [[Click Here](https://lolsico9t5.github.io/frostcourier-demo-vdo/)]
+> **Live App:** [https://frostcourier.amplify.app/](https://frostcourier.amplify.app/) &nbsp;|&nbsp; **Interactive Snowfall Page:** [[Snowfall-README](https://lolsico9t5.github.io/FROST-COURIER/)]
 
 <!--
   HOW TO LINK YOUR YOUTUBE VIDEO (2 SECONDS):
